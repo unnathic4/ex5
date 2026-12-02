@@ -2,9 +2,10 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = 'unnathic/ex5'
-        DOCKER_CREDENTIALS = 'dockerhub_credentials'
-    }
+    DOCKER_IMAGE = 'unnathic/ex5'
+    DOCKER_CREDENTIALS = 'dockerhub_credentials'
+    PATH = "C:\\Users\\unnathi\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+}
 
     stages {
         stage('Checkout') {
