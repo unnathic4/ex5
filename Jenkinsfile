@@ -3,12 +3,11 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'unnathic/ex5'
-        DOCKER_CREDENTIALS = 'dockerhub_credentials'
+        DOCKER_CREDENTIALS = 'dockerhub_new'
         PATH = "C:\\Users\\unnathi\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -33,7 +32,7 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'dockerhub_credentials',
+                        credentialsId: 'dockerhub_new',
                         usernameVariable: 'DOCKER_USER',
                         passwordVariable: 'DOCKER_PASS'
                     )
